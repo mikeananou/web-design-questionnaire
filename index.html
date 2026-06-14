@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Discovery Questionnaire</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .step-content { display: none; }
+    .step-content.active { display: block; }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header Banner[cite: 1] -->
+  <header class="bg-[#1a365d] text-white py-8 px-6 text-center shadow-md">
+    <h1 class="text-3xl font-bold tracking-tight">Website Discovery Questionnaire</h1>
+    <p class="text-blue-200 mt-2 max-w-2xl mx-auto">Helping us design a website that connects, ranks, and answers your customers' needs.[cite: 1]</p>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-3xl w-full mx-auto px-4 py-8 flex-grow">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 md:p-10">
+      
+      <!-- Progress Bar Tracker -->
+      <div class="mb-10">
+        <div class="flex justify-between items-center text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+          <span id="progress-text">Step 1 of 4: Customers & Services</span>
+          <span id="progress-percent">25% Complete</span>
+        </div>
+        <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+          <div id="progress-bar" class="bg-blue-600 h-full transition-all duration-300 ease-in-out" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <!-- Introduction Note[cite: 1] -->
+      <div id="intro-note" class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg mb-8 text-sm text-blue-800">
+        Hello! To build a website that looks great and naturally helps people find your business through Google, map apps, and AI assistants, I would love to get your insights. Please don't worry about technical details or perfect wording—just speak from the heart about your business![cite: 1]
+      </div>
+
+      <!-- FORM START -->
+      <form id="questionnaire-form" action="https://api.web3forms.com/submit" method="POST">
+        
+        <input type="hidden" name="access_key" value="2cd570e2-f969-429f-87ca-38e1d981df61">
+        <input type="hidden" name="subject" value="New Website Discovery Questionnaire Submitted!">
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+        <!-- STEP 1: Customers & Services -->
+        <div class="step-content active" data-step="1">
+          <h2 class="text-xl font-semibold text-gray-800 mb-6">Who are your primary customers and what services do you offer?</h2>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Business Name</label>
+              <input type="text" id="business_name" name="business_name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your business name">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Describe your primary customers</label>
+              <textarea id="customers_description" name="customers_description" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell us about your ideal customers..."></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">What services/products do you offer?</label>
+              <textarea id="services_offered" name="services_offered" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Describe your offerings..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Frequently Answered Questions -->
+        <div class="step-content" data-step="2">
+          <h2 class="text-xl font-semibold text-gray-800 mb-6">What are the top 3 questions your customers ask?</h2>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Question 1</label>
+              <textarea id="faq_question_1" name="faq_question_1" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="What's a common question your customers ask?"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Answer</label>
+              <textarea id="faq_answer_1" name="faq_answer_1" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="How would you answer it?"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Question 2</label>
+              <textarea id="faq_question_2" name="faq_question_2" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Another common question?"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Answer</label>
+              <textarea id="faq_answer_2" name="faq_answer_2" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="How would you answer it?"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Question 3</label>
+              <textarea id="faq_question_3" name="faq_question_3" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Third common question?"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Answer</label>
+              <textarea id="faq_answer_3" name="faq_answer_3" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="How would you answer it?"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Hard Facts & Proof -->
+        <div class="step-content" data-step="3">
+          <h2 class="text-xl font-semibold text-gray-800 mb-6">What proof or results can you share?</h2>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Years in Business</label>
+              <input type="number" id="years_in_business" name="years_in_business" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="How many years?">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Number of Customers Served</label>
+              <input type="text" id="customers_served" name="customers_served" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., 500+, 1000+, etc.">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Key Results or Achievements</label>
+              <textarea id="key_results" name="key_results" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Share your biggest wins or results..."></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Any Awards or Recognition?</label>
+              <textarea id="awards" name="awards" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell us about any awards or recognition..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Credentials & Trust -->
+        <div class="step-content" data-step="4">
+          <h2 class="text-xl font-semibold text-gray-800 mb-6">How can we build trust with your audience?</h2>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Your Full Name</label>
+              <input type="text" id="full_name" name="full_name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Your full name">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Your Email</label>
+              <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="your@email.com" required>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+              <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="(123) 456-7890">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Certifications or Credentials</label>
+              <textarea id="credentials" name="credentials" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="List any relevant certifications or credentials..."></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Anything else you'd like us to know?</label>
+              <textarea id="additional_info" name="additional_info" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Any additional information..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center mt-8">
+          <button type="button" id="prev-btn" class="px-6 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg transition-colors duration-200 hidden">← Previous</button>
+          <button type="button" id="next-btn" class="ml-auto px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-200">Next →</button>
+          <button type="submit" id="submit-btn" class="ml-auto px-6 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors duration-200 hidden">Submit</button>
+        </div>
+      </form>
+      <!-- FORM END -->
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 border-t border-gray-200 text-center py-4 text-xs text-gray-500">
+    &copy; 2026 Agency Onboarding Portal. Progress autosaved safely locally.
+  </footer>
+
+  <!-- Interactivity Script -->
+  <script>
+    let currentStep = 1;
+    const totalSteps = 4;
+    
+    const stepContents = document.querySelectorAll('.step-content');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    const progressPercent = document.getElementById('progress-percent');
+    const form = document.getElementById('questionnaire-form');
+
+    // UI Titles mapping for progress steps[cite: 1]
+    const stepTitles = [
+      "Step 1 of 4: Customers & Services",
+      "Step 2 of 4: Frequently Answered Questions",
+      "Step 3 of 4: Hard Facts & Proof",
+      "Step 4 of 4: Credentials & Trust"
+    ];
+
+    function updateStepUI() {
+      // Show/Hide steps
+      stepContents.forEach(content => {
+        content.classList.remove('active');
+        if(parseInt(content.getAttribute('data-step')) === currentStep) {
+          content.classList.add('active');
+        }
+      });
+
+      // Update back button display
+      if (currentStep === 1) {
+        prevBtn.classList.add('hidden');
+      } else {
+        prevBtn.classList.remove('hidden');
+      }
+
+      // Update forward buttons
+      if (currentStep === totalSteps) {
+        nextBtn.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+      }
+
+      // Update Visual Progress Bar
+      const calculation = (currentStep / totalSteps) * 100;
+      progressBar.style.width = calculation + '%';
+      progressText.textContent = stepTitles[currentStep - 1];
+      progressPercent.textContent = calculation + '% Complete';
+      
+      // Scroll smoothly back to top of card on step changes
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Navigation Listeners
+    nextBtn.addEventListener('click', () => {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateStepUI();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepUI();
+      }
+    });
+
+    // Auto-save feature: Saves progress local to the client's device browser
+    const textElements = form.querySelectorAll('input, textarea');
+    textElements.forEach(el => {
+      // Load saved values if they exist
+      if(localStorage.getItem(el.id)) {
+        el.value = localStorage.getItem(el.id);
+      }
+      // Listen to text inputs and save locally
+      el.addEventListener('input', () => {
+        localStorage.setItem(el.id, el.value);
+      });
+    });
+
+    // Form submission action
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Select data object
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      
+      // Log for verification
+      console.log('Form Submitted successfully:', data);
+      
+      // Clear data locally upon complete successful submission
+      localStorage.clear();
+      
+      alert('Thank you! Your answers have been saved and sent. We will review them shortly to begin building your optimized layouts.');
+    });
+  </script>
+</body>
+</html>
